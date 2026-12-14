@@ -124,8 +124,8 @@
       "part": "coin_back_navy",
       "watertight": true,
       "winding_consistent": true,
-      "volume_mm3": 9147.492,
-      "triangles": 13594,
+      "volume_mm3": 9092.415,
+      "triangles": 12988,
       "bounds_mm": [
         [
           -30.0,
@@ -162,8 +162,8 @@
       "part": "coin_back_yellow",
       "watertight": true,
       "winding_consistent": true,
-      "volume_mm3": 378.578,
-      "triangles": 4496,
+      "volume_mm3": 134.545,
+      "triangles": 2780,
       "bounds_mm": [
         [
           -17.077,
@@ -172,26 +172,7 @@
         ],
         [
           17.077,
-          19.349,
-          4.0
-        ]
-      ]
-    },
-    {
-      "part": "coin_back_orange",
-      "watertight": true,
-      "winding_consistent": true,
-      "volume_mm3": 27.92,
-      "triangles": 764,
-      "bounds_mm": [
-        [
-          -4.398,
-          3.4,
-          2.8
-        ],
-        [
-          10.148,
-          9.15,
+          -6.966,
           4.0
         ]
       ]
@@ -200,17 +181,36 @@
       "part": "coin_back_black",
       "watertight": true,
       "winding_consistent": true,
-      "volume_mm3": 20.619,
-      "triangles": 488,
+      "volume_mm3": 103.124,
+      "triangles": 2096,
       "bounds_mm": [
         [
-          -5.4,
-          6.502,
+          -11.591,
+          -2.734,
           2.8
         ],
         [
-          9.499,
-          17.198,
+          11.589,
+          19.45,
+          4.0
+        ]
+      ]
+    },
+    {
+      "part": "coin_back_green",
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_mm3": 272.062,
+      "triangles": 2932,
+      "bounds_mm": [
+        [
+          -13.391,
+          -4.534,
+          2.8
+        ],
+        [
+          13.391,
+          19.0,
           4.0
         ]
       ]
@@ -387,9 +387,9 @@
   },
   "coin_back": {
     "fused_watertight": true,
-    "max_color_overlap_area_mm2": 0.0,
+    "max_color_overlap_area_mm2": 9.107919627424424e-05,
     "uncovered_area_mm2": 0.0,
-    "volume_error_mm3": 0.16910880022078345,
+    "volume_error_mm3": 0.16959321441754582,
     "connected_components": 1,
     "dimensions_mm": [
       60.0,

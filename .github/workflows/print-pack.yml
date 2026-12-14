@@ -31,7 +31,7 @@ jobs:
           with zipfile.ZipFile(sys.argv[1]) as pack:
               assert pack.testzip() is None, "Corrupt print pack"
               expected = (
-                  "print/coin/Potato_Ducks_H2C_4color_CONFIGURED.3mf",
+                  "print/coin/Potato_Ducks_H2C_5color_CONFIGURED.3mf",
                   "print/mascot/Potato_Duck_Mascot_H2C_4color.3mf",
               )
               for path in expected:
