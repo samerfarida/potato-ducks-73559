@@ -9,4 +9,6 @@
 
 - Latest 15 mm-pocket coin re-sliced successfully in Bambu Studio 02.09.02.65 after normalizing component transforms. Source geometry and pocket dimensions are unchanged. The larger roof bridge remains a physical-print validation item.
 
-- State-event front revision: TEAM #73559 follows a bottom arc at the same radius and font size as the top POTATO DUCKS title. Rim and mascot spacing assertions pass. Both native projects match their STLs; the coin slices with four filaments. The reverse and Ø15.30 × 2.05 mm magnet pockets are unchanged.
+- State-event front revision: TEAM #73559 follows a bottom arc at the same radius and font size as the top POTATO DUCKS title. Rim and mascot spacing assertions pass. Both native projects match their STLs; the coin slices with four filaments. The Ø15.30 × 2.05 mm magnet pockets are unchanged. The reverse was subsequently updated for the state event.
+
+- State-event reverse: STATE CHAMPIONSHIP, BIOGLOW, MASON, MI, 2026-27 and FIRST CANOPY plus a simplified leaf/circuit motif. All glyphs appear in the final sliced top-layer toolpaths (nominal estimated per-glyph coverage above 90%). Geometry matches the STL sources and uses four PLA filaments. Physical finish remains untested.

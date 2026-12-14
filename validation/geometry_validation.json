@@ -124,8 +124,8 @@
       "part": "coin_back_navy",
       "watertight": true,
       "winding_consistent": true,
-      "volume_mm3": 9203.842,
-      "triangles": 8142,
+      "volume_mm3": 9209.137,
+      "triangles": 11276,
       "bounds_mm": [
         [
           -30.0,
@@ -143,8 +143,8 @@
       "part": "coin_back_gold",
       "watertight": true,
       "winding_consistent": true,
-      "volume_mm3": 465.281,
-      "triangles": 4136,
+      "volume_mm3": 516.405,
+      "triangles": 5812,
       "bounds_mm": [
         [
           -30.0,
@@ -162,17 +162,17 @@
       "part": "coin_back_yellow",
       "watertight": true,
       "winding_consistent": true,
-      "volume_mm3": 106.853,
-      "triangles": 1768,
+      "volume_mm3": 323.604,
+      "triangles": 3252,
       "bounds_mm": [
         [
-          -11.37,
-          -25.262,
+          -16.827,
+          -18.197,
           2.8
         ],
         [
-          11.37,
-          -14.762,
+          16.826,
+          19.349,
           4.0
         ]
       ]
@@ -181,17 +181,17 @@
       "part": "coin_back_orange",
       "watertight": true,
       "winding_consistent": true,
-      "volume_mm3": 236.204,
-      "triangles": 428,
+      "volume_mm3": 27.92,
+      "triangles": 764,
       "bounds_mm": [
         [
-          -10.449,
-          -9.45,
+          -4.398,
+          3.4,
           2.8
         ],
         [
-          10.45,
-          11.448,
+          10.148,
+          9.15,
           4.0
         ]
       ]
@@ -200,17 +200,17 @@
       "part": "coin_back_black",
       "watertight": true,
       "winding_consistent": true,
-      "volume_mm3": 88.152,
-      "triangles": 780,
+      "volume_mm3": 20.619,
+      "triangles": 488,
       "bounds_mm": [
         [
-          -11.096,
-          -10.099,
+          -5.4,
+          6.502,
           2.8
         ],
         [
-          11.1,
-          12.099,
+          9.499,
+          17.198,
           4.0
         ]
       ]
@@ -389,7 +389,7 @@
     "fused_watertight": true,
     "max_color_overlap_area_mm2": 0.0,
     "uncovered_area_mm2": 0.0,
-    "volume_error_mm3": 0.16913431805733126,
+    "volume_error_mm3": 0.16911507960321615,
     "connected_components": 1,
     "dimensions_mm": [
       60.0,
