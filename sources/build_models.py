@@ -176,9 +176,8 @@ def write3mf(path,assemblies,four=False):
 
 clip=Point(0,0).buffer(COIN_RADIUS,quad_segs=128)
 ring=clip.difference(Point(0,0).buffer(28.6,quad_segs=128))
-coin_text_size=5.4
+coin_text_size=4.4
 coin_text_weight=.07
-back_number=text('#73559',coin_text_size,0,-23.15).buffer(coin_text_weight)
 front_number=arc('TEAM #73559',24.2,coin_text_size,bottom=True).buffer(coin_text_weight)
 front_title=arc('POTATO DUCKS',24.2,coin_text_size).buffer(coin_text_weight)
 assert front_title.distance(ring)>.3
@@ -186,11 +185,11 @@ assert front_number.distance(ring)>.3
 assert front_number.distance(unary_union([g for _,g in mascot()]))>.4
 front=regions([('gold',ring),('gold',front_title),*mascot(),('gold',front_number)],clip)
 # State-event reverse, inspired by the shirt's leaf/circuit BIOGLOW graphic.
-state_title=arc('STATE CHAMPIONSHIP',24.0,4.7).buffer(coin_text_weight)
-canopy_title=arc('2026-27 FIRST CANOPY',24.1,3.7,bottom=True).buffer(coin_text_weight)
-bioglow=text('BIOGLOW',6.4,0,-1.0).buffer(.07)
-location=text('MASON, MI',4.1,0,-16.2).buffer(.06)
-season=text('TEAM #73559',4.7,0,-9.7).buffer(.06)
+state_title=arc('STATE CHAMPIONSHIP',24.0,coin_text_size).buffer(coin_text_weight)
+canopy_title=arc('2026-27 FIRST CANOPY',24.1,coin_text_size,bottom=True).buffer(coin_text_weight)
+bioglow=text('BIOGLOW',coin_text_size,0,-1.0).buffer(coin_text_weight)
+location=text('MASON, MI',coin_text_size,0,-15.2).buffer(coin_text_weight)
+season=text('TEAM #73559',coin_text_size,0,-8.7).buffer(coin_text_weight)
 leaf=poly([(-5,6),(-7,10),(-6,14),(-3,17),(4,19),(5,14),(4,10),(1,7)]).buffer(.35)
 leaf_veins=unary_union([stroke([(-5,7),(-2,11),(2.8,16.8)],.8),stroke([(-2,11),(-3,15)],.7),stroke([(-2,11),(1.7,11.8)],.7)])
 circuits=unary_union([stroke([(-4,5),(1,5),(5.5,8)],.8),stroke([(-2,3.8),(4,3.8),(9,7)],.8)])
@@ -199,6 +198,11 @@ node_holes=unary_union([ellipse(5.5,8,.5,.5),ellipse(9,7,.5,.5)])
 for label in (state_title,canopy_title,bioglow,location,season):
     assert label.distance(ring)>.3
 assert state_title.distance(leaf)>.4
+# Preserve separation between every reverse label and the emblem.
+back_labels=[state_title,canopy_title,bioglow,location,season,leaf.union(circuits).union(nodes)]
+for i,g in enumerate(back_labels):
+    for h in back_labels[i+1:]:
+        assert g.distance(h)>.8, 'Reverse features too close'
 back=regions([('gold',ring),('gold',state_title),('gold',canopy_title),
     ('yellow',bioglow),('yellow',location),('yellow',season),
     ('orange',circuits.union(nodes)),('black',node_holes),
