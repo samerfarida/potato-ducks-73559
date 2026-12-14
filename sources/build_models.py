@@ -194,39 +194,43 @@ bioglow_frame=bioglow_frame_inner.buffer(.8,join_style='round').difference(biogl
 assert abs(bioglow.distance(bioglow_frame)-1.0)<.01
 location=text('MASON, MI',coin_text_size,0,-15.2).buffer(coin_text_weight)
 season=text('TEAM #73559',coin_text_size,0,-8.7).buffer(coin_text_weight)
-# Smooth pointed leaf and branching veins, drawn from the supplied BIOGLOW logo.
-def bezier_points(a,b,c,d,n=32):
-    return [tuple((1-t)**3*np.array(a)+3*(1-t)**2*t*np.array(b)+3*(1-t)*t*t*np.array(c)+t**3*np.array(d)) for t in np.linspace(0,1,n)]
-leaf=Polygon(bezier_points((-4.8,6.8),(-10,11.4),(-5.3,15.8),(3.9,19.0))+bezier_points((3.9,19.0),(4.9,11.3),(2.0,7.8),(-4.8,6.8)))
-leaf_veins=unary_union([
-    stroke([(-4.8,6.8),(-3.4,10.0),(-.6,13.4),(2.5,17.5)],.85),
-    stroke([(-3.4,10),(-5.1,12),(-4.9,13.6)],.75),
-    stroke([(-.6,13.4),(-1.1,15.8)],.75),
-    stroke([(-3.4,10),(-.1,10.6),(1.5,12.3)],.75),
-    stroke([(-.6,13.4),(1.5,14.2)],.75)])
-# Circuit stems curve away from the leaf into clear, printable round terminals.
-circuits=unary_union([
-    stroke(bezier_points((-5.4,4.8),(-4.4,8.0),(1.5,4.5),(4.7,10.5)),.75),
-    stroke(bezier_points((-4.1,3.8),(-3.0,6.1),(2.3,3.1),(6.9,7.1)),.75)])
-nodes=unary_union([ellipse(4.7,10.5,1.05,1.05),ellipse(6.9,7.1,1.05,1.05)])
-node_holes=unary_union([ellipse(4.7,10.5,.43,.43),ellipse(6.9,7.1,.43,.43)])
-leaf_outline=leaf.buffer(.45)
+# Official supplied BIOGLOW vector paths: split leaf and all four circuit contacts.
+# Only the two original leaf greens are merged into the existing light-green filament.
+source_vectors=json.loads((Path(__file__).resolve().parent/'bioglow_leaf_vectors.json').read_text())
+icon_layers=[]
+for entry in source_vectors['paths']:
+    # One green filament: the tile fills the outline's exact negative spaces.
+    # Avoid nearly coincident colored overlays from the print PDF.
+    if entry['role']=='green':
+        continue
+    geom=Polygon()
+    for coords in entry['rings']:
+        geom=geom.symmetric_difference(Polygon(coords).buffer(0))
+    geom=translate(scale(geom,xfact=15.1/98.44,yfact=-15.1/98.44,origin=(120.785,227.71)),xoff=-120.785,yoff=4.2-227.71)
+    # Contacts retain their vector positions; slightly enlarge their diameter for a 0.4 mm nozzle.
+    if entry['role']=='yellow':
+        center=geom.centroid
+        geom=geom.buffer(max(0,(1.05-min(geom.bounds[2]-geom.bounds[0],geom.bounds[3]-geom.bounds[1]))/2))
+    icon_layers.append(({'navy':'black'}.get(entry['role'],entry['role']),geom))
+icon_tile=box(-8.2,4.15,8.2,19.0).buffer(.7,join_style='round')
+# Keep the bottom edge above the BIOGLOW word panel.
+
+leaf=unary_union([g for c,g in icon_layers]);circuits=Polygon();nodes=Polygon()
 bioglow_panel=bioglow_frame_inner.buffer(.8,join_style='round')
 for label in (state_title,canopy_title,bioglow,location,season):
     assert label.distance(ring)>.3
 assert state_title.distance(leaf)>.4
 # Preserve separation between every reverse label and the emblem.
-back_labels=[state_title,canopy_title,bioglow,location,season,leaf.union(circuits).union(nodes)]
+back_labels=[state_title,canopy_title,bioglow,location,season,icon_tile]
 for i,g in enumerate(back_labels):
     for h in back_labels[i+1:]:
         assert g.distance(h)>.8, 'Reverse features too close'
-assert bioglow_frame.distance(leaf.union(circuits).union(nodes))>.7
+assert bioglow_frame.distance(icon_tile)>.7
 for label in (state_title,canopy_title,location,season,ring):
     assert bioglow_frame.distance(label)>.8
 back=regions([('gold',ring),('gold',state_title),('gold',canopy_title),
     ('green',bioglow_panel),('black',bioglow),('yellow',location),('yellow',season),
-    ('green',circuits.union(nodes)),('black',node_holes),
-    ('black',leaf_outline),('green',leaf),('black',leaf_veins)],clip)
+    ('green',icon_tile),*icon_layers],clip)
 # Standalone flat-backed, thick mascot relief, 62 mm tall, plus display stand.
 raw=mascot();sil=unary_union([g for c,g in raw]).buffer(.65)
 minx,miny,maxx,maxy=sil.bounds

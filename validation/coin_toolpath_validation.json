@@ -1,0 +1,30 @@
+{
+  "note": "Planar estimate using emitted line widths plus 0.01 mm tolerance; not a physical print test.",
+  "checks": [
+    {
+      "feature": "front title",
+      "components": 11,
+      "minimum_estimated_coverage_percent": 97.9
+    },
+    {
+      "feature": "front team",
+      "components": 10,
+      "minimum_estimated_coverage_percent": 95.5
+    },
+    {
+      "feature": "navy logo and wordmark",
+      "components": 9,
+      "minimum_estimated_coverage_percent": 97.3
+    },
+    {
+      "feature": "green tile and panel",
+      "components": 8,
+      "minimum_estimated_coverage_percent": 91.8
+    },
+    {
+      "feature": "yellow text and contacts",
+      "components": 22,
+      "minimum_estimated_coverage_percent": 95.6
+    }
+  ]
+}
