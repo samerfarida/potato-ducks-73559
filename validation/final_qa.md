@@ -12,3 +12,5 @@
 - State-event front revision: TEAM #73559 follows a bottom arc at the same radius and font size as the top POTATO DUCKS title. Rim and mascot spacing assertions pass. Both native projects match their STLs; the coin slices with four filaments. The Ø15.30 × 2.05 mm magnet pockets are unchanged. The reverse was subsequently updated for the state event.
 
 - State-event reverse: STATE CHAMPIONSHIP, BIOGLOW, MASON, MI, 2026-27 and FIRST CANOPY plus a simplified leaf/circuit motif. All glyphs appear in the final sliced top-layer toolpaths (nominal estimated per-glyph coverage above 90%). Geometry matches the STL sources and uses four PLA filaments. Physical finish remains untested.
+
+- Season-page refinement: added TEAM #73559 on the reverse and combined 2026-27 FIRST CANOPY in the lower arc. FIRST confirms the biodiversity theme and BIOGLOW challenge. Rebuilt watertight meshes, verified native project/STL agreement, and sliced successfully with four filaments at 0.2 mm. Estimated minimum per-glyph top-layer coverage: team number 97.2%, lower season arc 92.1%. Physical print quality and fit are untested for this revision.

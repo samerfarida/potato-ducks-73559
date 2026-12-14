@@ -124,8 +124,8 @@
       "part": "coin_back_navy",
       "watertight": true,
       "winding_consistent": true,
-      "volume_mm3": 9209.137,
-      "triangles": 11276,
+      "volume_mm3": 9161.356,
+      "triangles": 13110,
       "bounds_mm": [
         [
           -30.0,
@@ -143,8 +143,8 @@
       "part": "coin_back_gold",
       "watertight": true,
       "winding_consistent": true,
-      "volume_mm3": 516.405,
-      "triangles": 5812,
+      "volume_mm3": 537.983,
+      "triangles": 6884,
       "bounds_mm": [
         [
           -30.0,
@@ -162,16 +162,16 @@
       "part": "coin_back_yellow",
       "watertight": true,
       "winding_consistent": true,
-      "volume_mm3": 323.604,
-      "triangles": 3252,
+      "volume_mm3": 373.697,
+      "triangles": 3968,
       "bounds_mm": [
         [
-          -16.827,
-          -18.197,
+          -18.227,
+          -18.073,
           2.8
         ],
         [
-          16.826,
+          18.227,
           19.349,
           4.0
         ]
@@ -389,7 +389,7 @@
     "fused_watertight": true,
     "max_color_overlap_area_mm2": 0.0,
     "uncovered_area_mm2": 0.0,
-    "volume_error_mm3": 0.16911507960321615,
+    "volume_error_mm3": 0.16911089569111937,
     "connected_components": 1,
     "dimensions_mm": [
       60.0,

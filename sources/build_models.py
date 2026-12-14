@@ -187,10 +187,10 @@ assert front_number.distance(unary_union([g for _,g in mascot()]))>.4
 front=regions([('gold',ring),('gold',front_title),*mascot(),('gold',front_number)],clip)
 # State-event reverse, inspired by the shirt's leaf/circuit BIOGLOW graphic.
 state_title=arc('STATE CHAMPIONSHIP',24.0,4.7).buffer(coin_text_weight)
-canopy_title=arc('FIRST CANOPY',24.1,4.0,bottom=True).buffer(coin_text_weight)
+canopy_title=arc('2026-27 FIRST CANOPY',24.1,3.7,bottom=True).buffer(coin_text_weight)
 bioglow=text('BIOGLOW',6.4,0,-1.0).buffer(.07)
-location=text('MASON, MI',4.1,0,-11.0).buffer(.06)
-season=text('2026-27',3.8,0,-16.7).buffer(.06)
+location=text('MASON, MI',4.1,0,-16.2).buffer(.06)
+season=text('TEAM #73559',4.7,0,-9.7).buffer(.06)
 leaf=poly([(-5,6),(-7,10),(-6,14),(-3,17),(4,19),(5,14),(4,10),(1,7)]).buffer(.35)
 leaf_veins=unary_union([stroke([(-5,7),(-2,11),(2.8,16.8)],.8),stroke([(-2,11),(-3,15)],.7),stroke([(-2,11),(1.7,11.8)],.7)])
 circuits=unary_union([stroke([(-4,5),(1,5),(5.5,8)],.8),stroke([(-2,3.8),(4,3.8),(9,7)],.8)])
