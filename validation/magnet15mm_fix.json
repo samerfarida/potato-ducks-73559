@@ -1,0 +1,17 @@
+{
+  "problem": "Bambu Studio 02.09.02.65 rejected the previous 15 mm-pocket coin project with empty-layer and floating-region warnings.",
+  "fix": "Rebuilt coin component vertices from matching STL sources with identity component transforms; removed stale source matrices and assembly transforms. No physical geometry or printer settings changed.",
+  "magnet_mm": [
+    15,
+    2
+  ],
+  "pocket_diameter_mm": 15.3,
+  "pocket_depth_mm": 2.05,
+  "body_thickness_mm": 3.6,
+  "max_artwork_height_mm": 4.0,
+  "native_components_match_STLs": true,
+  "coin_slicing": "Success; all four filaments used",
+  "mascot_slicing": "Success; all four filaments used",
+  "regression_test": "A deliberately displaced component fails the new standard-library geometry checker.",
+  "remaining_limit": "The 15.3 mm unsupported roof bridge requires a physical sample; the conservative CAD FDM rule recommends 5 mm or less. No physical 15 mm fit or bridge test was performed."
+}

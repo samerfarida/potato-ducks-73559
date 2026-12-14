@@ -6,3 +6,5 @@
 - Physical fit, finish, and AMS spool matching have not been tested. Print and dry-fit one set before batching.
 
 - Dual-use coin halves: one Ø15.30 × 2.05 mm pocket per face for Ø15 × 2 mm disc magnets, 3.60 mm rim thickness and 4.00 mm artwork height, and both faces sliced with all four filaments. Magnet pocket upgraded from the prior Ø6.30 fit; not yet physically reprinted with the new discs.
+
+- Latest 15 mm-pocket coin re-sliced successfully in Bambu Studio 02.09.02.65 after normalizing component transforms. Source geometry and pocket dimensions are unchanged. The larger roof bridge remains a physical-print validation item.

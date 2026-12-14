@@ -44,7 +44,7 @@ For the color-separated STLs, import all parts for a given model together as one
 
 ## Validation and rebuilding
 
-The configured coin and mascot projects were sliced in Bambu Studio with a 0.4 mm nozzle and 0.20 mm layers. Both use a slower top-surface pass for a smoother finish. Coin lettering, duck, footprint and trim rise 0.40 mm above the navy field (two 0.20 mm layers). If navy still tints the lighter colors, check the navy-to-light flushing volumes in your AMS setup. The coin lettering was also checked against the sliced top-layer toolpaths. The geometry checks and slice results are in [`validation/`](validation/). The centered magnet pocket targets **Ø15 × 2 mm** discs; dry-fit one set before printing a batch.
+The configured coin and mascot projects were sliced in Bambu Studio with a 0.4 mm nozzle and 0.20 mm layers. Both use a slower top-surface pass for a smoother finish. Coin lettering, duck, footprint and trim rise 0.40 mm above the navy field (two 0.20 mm layers). If navy still tints the lighter colors, check the navy-to-light flushing volumes in your AMS setup. The coin lettering was also checked against the sliced top-layer toolpaths. GitHub also checks that the configured projects match their STL sources and retain the four PLA assignments. This does not replace slicer or physical-print checks. The geometry checks and slice results are in [`validation/`](validation/). The centered magnet pocket targets **Ø15 × 2 mm** discs; dry-fit one set before printing a batch. The 15.3 mm pocket roof bridges across the opening; test one face for sagging before batching. Avoid adding permanent ribs inside the pocket, which would obstruct the magnet.
 
 To regenerate the generic models and artwork from the repo root:
 
