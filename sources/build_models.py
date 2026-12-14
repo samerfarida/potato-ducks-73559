@@ -36,12 +36,12 @@ def text(s,size,x,y):
     for p in paths:g=g.symmetric_difference(Polygon(p))
     b=g.bounds
     return translate(g,x-(b[0]+b[2])/2,y-(b[1]+b[3])/2)
-def arc(s,r,size):
+def arc(s,r,size,bottom=False):
     widths=[TextPath((0,0),c,size=size,prop=FONT).get_extents().width if c!=' ' else size*.38 for c in s]
     advance=[w+size*.15 for w in widths]; total=sum(advance); cur=-total/2; out=[]
     for c,w,a in zip(s,widths,advance):
         angle=(cur+a/2)/r
-        if c!=' ':out.append(translate(rotate(text(c,size,0,0),-math.degrees(angle),origin=(0,0)),r*math.sin(angle),r*math.cos(angle)))
+        if c!=' ':out.append(translate(rotate(text(c,size,0,0),math.degrees(angle) if bottom else -math.degrees(angle),origin=(0,0)),r*math.sin(angle),(-1 if bottom else 1)*r*math.cos(angle)))
         cur+=a
     return unary_union(out)
 
@@ -178,19 +178,20 @@ clip=Point(0,0).buffer(COIN_RADIUS,quad_segs=128)
 ring=clip.difference(Point(0,0).buffer(28.6,quad_segs=128))
 coin_text_size=5.4
 coin_text_weight=.07
-front_number=text('#73559',coin_text_size,0,-23.15).buffer(coin_text_weight)
+back_number=text('#73559',coin_text_size,0,-23.15).buffer(coin_text_weight)
+front_number=arc('TEAM #73559',24.2,coin_text_size,bottom=True).buffer(coin_text_weight)
 front_title=arc('POTATO DUCKS',24.2,coin_text_size).buffer(coin_text_weight)
 back_title=arc('FIRST LEGO LEAGUE',23.4,coin_text_size).buffer(coin_text_weight)
 back_team=text('TEAM',coin_text_size,0,-16.8).buffer(coin_text_weight)
 assert min(g.distance(ring) for g in (front_title,back_title,back_team))>.3
-assert back_team.distance(front_number)>.5
+assert back_team.distance(back_number)>.5
 assert front_number.distance(ring)>.3
 assert front_number.distance(unary_union([g for _,g in mascot()]))>.4
 front=regions([('gold',ring),('gold',front_title),*mascot(),('gold',front_number)],clip)
 # Reverse: a large three-toed webbed duck footprint, with no personal dedication.
 foot=poly([(-2,-9),(-5,-3),(-10,4),(-9,7),(-5,5),(-2,6),(0,11),(2,6),(5,5),(9,7),(10,4),(5,-3),(2,-9)]).buffer(.45)
 foot_details=unary_union([stroke([(0,-7),(-6.8,4.6)],.65),stroke([(0,-7),(0,7.8)],.65),stroke([(0,-7),(6.8,4.6)],.65)])
-back=regions([('gold',ring),('gold',back_title),('black',foot.buffer(.65)),('orange',foot),('black',foot_details),('yellow',back_team),('yellow',front_number)],clip)
+back=regions([('gold',ring),('gold',back_title),('black',foot.buffer(.65)),('orange',foot),('black',foot_details),('yellow',back_team),('yellow',back_number)],clip)
 # Standalone flat-backed, thick mascot relief, 62 mm tall, plus display stand.
 raw=mascot();sil=unary_union([g for c,g in raw]).buffer(.65)
 minx,miny,maxx,maxy=sil.bounds
