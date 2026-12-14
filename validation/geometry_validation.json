@@ -124,8 +124,8 @@
       "part": "coin_back_navy",
       "watertight": true,
       "winding_consistent": true,
-      "volume_mm3": 9187.206,
-      "triangles": 13206,
+      "volume_mm3": 9147.492,
+      "triangles": 13594,
       "bounds_mm": [
         [
           -30.0,
@@ -162,8 +162,8 @@
       "part": "coin_back_yellow",
       "watertight": true,
       "winding_consistent": true,
-      "volume_mm3": 319.007,
-      "triangles": 4108,
+      "volume_mm3": 378.578,
+      "triangles": 4496,
       "bounds_mm": [
         [
           -17.077,
@@ -389,7 +389,7 @@
     "fused_watertight": true,
     "max_color_overlap_area_mm2": 0.0,
     "uncovered_area_mm2": 0.0,
-    "volume_error_mm3": 0.16911097541924391,
+    "volume_error_mm3": 0.16910880022078345,
     "connected_components": 1,
     "dimensions_mm": [
       60.0,

@@ -188,6 +188,10 @@ front=regions([('gold',ring),('gold',front_title),*mascot(),('gold',front_number
 state_title=arc('STATE CHAMPIONSHIP',24.0,coin_text_size).buffer(coin_text_weight)
 canopy_title=arc('2026-27 FIRST CANOPY',24.1,coin_text_size,bottom=True).buffer(coin_text_weight)
 bioglow=text('BIOGLOW',coin_text_size,0,-1.0).buffer(coin_text_weight)
+# Rounded frame: 1 mm inner clearance, 0.8 mm wall, shared raised yellow geometry.
+bioglow_frame_inner=box(*bioglow.bounds).buffer(1.0,join_style='round')
+bioglow_frame=bioglow_frame_inner.buffer(.8,join_style='round').difference(bioglow_frame_inner)
+assert abs(bioglow.distance(bioglow_frame)-1.0)<.01
 location=text('MASON, MI',coin_text_size,0,-15.2).buffer(coin_text_weight)
 season=text('TEAM #73559',coin_text_size,0,-8.7).buffer(coin_text_weight)
 leaf=poly([(-5,6),(-7,10),(-6,14),(-3,17),(4,19),(5,14),(4,10),(1,7)]).buffer(.35)
@@ -203,8 +207,11 @@ back_labels=[state_title,canopy_title,bioglow,location,season,leaf.union(circuit
 for i,g in enumerate(back_labels):
     for h in back_labels[i+1:]:
         assert g.distance(h)>.8, 'Reverse features too close'
+assert bioglow_frame.distance(leaf.union(circuits).union(nodes))>.7
+for label in (state_title,canopy_title,location,season,ring):
+    assert bioglow_frame.distance(label)>.8
 back=regions([('gold',ring),('gold',state_title),('gold',canopy_title),
-    ('yellow',bioglow),('yellow',location),('yellow',season),
+    ('yellow',bioglow.union(bioglow_frame)),('yellow',location),('yellow',season),
     ('orange',circuits.union(nodes)),('black',node_holes),
     ('yellow',leaf),('black',leaf_veins)],clip)
 # Standalone flat-backed, thick mascot relief, 62 mm tall, plus display stand.
