@@ -1,132 +1,132 @@
 {
-  "error_string": "Success.",
-  "layer_height": 0.20000000298023224,
-  "peak_rss_mb": 193.421875,
-  "plate_index": 0,
-  "return_code": 0,
-  "sliced_plates": [
-    {
-      "feature_type_times": {
-        "Bottom surface": 169.89845275878906,
-        "Bridge": 256.39691162109375,
-        "Custom": 311.7068176269531,
-        "Flush": 555.0,
-        "Gap infill": 105.30616760253906,
-        "Inner wall": 130.27584838867188,
-        "Internal solid infill": 472.5826721191406,
-        "Outer wall": 385.9949951171875,
-        "Prime tower": 318.6008605957031,
-        "Sparse infill": 158.6739959716797,
-        "Top surface": 143.7815704345703,
-        "Travel": 527.843017578125,
-        "Undefined": 518.0770874023438
-      },
-      "filament_change_times": 0,
-      "filaments": [
+    "error_string": "Success.",
+    "layer_height": 0.20000000298023224,
+    "peak_rss_mb": 213.234375,
+    "plate_index": 0,
+    "return_code": 0,
+    "sliced_plates": [
         {
-          "filament_id": "GFL99",
-          "id": 1,
-          "main_used_g": 12.950596809387207,
-          "total_used_g": 14.144113540649414
-        },
-        {
-          "filament_id": "GFL99",
-          "id": 2,
-          "main_used_g": 0.32227516174316406,
-          "total_used_g": 0.49303925037384033
-        },
-        {
-          "filament_id": "GFL99",
-          "id": 3,
-          "main_used_g": 1.698373556137085,
-          "total_used_g": 2.0399019718170166
-        },
-        {
-          "filament_id": "GFL99",
-          "id": 4,
-          "main_used_g": 0.343522310256958,
-          "total_used_g": 0.6850504875183105
+            "feature_type_times": {
+                "Bottom surface": 169.8985137939453,
+                "Bridge": 254.37440490722656,
+                "Custom": 311.7068176269531,
+                "Flush": 555.0,
+                "Gap infill": 114.14957427978516,
+                "Inner wall": 144.9891815185547,
+                "Internal solid infill": 473.1981201171875,
+                "Outer wall": 516.9586181640625,
+                "Prime tower": 318.5899658203125,
+                "Sparse infill": 157.77687072753906,
+                "Top surface": 134.1199188232422,
+                "Travel": 653.0498046875,
+                "Undefined": 643.2838745117188
+            },
+            "filament_change_times": 0,
+            "filaments": [
+                {
+                    "filament_id": "GFL99",
+                    "id": 1,
+                    "main_used_g": 12.834096908569336,
+                    "total_used_g": 14.027615547180176
+                },
+                {
+                    "filament_id": "GFL99",
+                    "id": 2,
+                    "main_used_g": 0.3222751319408417,
+                    "total_used_g": 0.49303922057151794
+                },
+                {
+                    "filament_id": "GFL99",
+                    "id": 3,
+                    "main_used_g": 2.0791022777557373,
+                    "total_used_g": 2.4206302165985107
+                },
+                {
+                    "filament_id": "GFL99",
+                    "id": 4,
+                    "main_used_g": 0.10153040289878845,
+                    "total_used_g": 0.4430586099624634
+                }
+            ],
+            "id": 1,
+            "layer_filament_change": 0,
+            "main_predication": 2603.515625,
+            "obj_cached_cnt": 0,
+            "objects": [
+                {
+                    "bbox": {
+                        "depth": 60.000003814697266,
+                        "height": 4.0,
+                        "width": 60.0,
+                        "x": 102.92127990722656,
+                        "y": 130.4459991455078,
+                        "z": 0.0
+                    },
+                    "id": 5,
+                    "name": "coin_front",
+                    "triangle_count": 26242
+                },
+                {
+                    "bbox": {
+                        "depth": 60.0,
+                        "height": 4.0,
+                        "width": 60.0,
+                        "x": 168.0,
+                        "y": 130.0,
+                        "z": 0.0
+                    },
+                    "id": 9,
+                    "name": "coin_back",
+                    "triangle_count": 26190
+                }
+            ],
+            "times": {
+                "conflict_check_time": 10,
+                "detect_overhangs_time": 5,
+                "export_gcode_time": 2531,
+                "flush_plan_time": 0,
+                "generate_support_material_time": 30,
+                "infill_generate_time": 74,
+                "infill_time": 237,
+                "ironing_time": 0,
+                "make_perimeters_time": 295,
+                "multifilament_segment_2d_time": 0,
+                "other_slice_time": 4,
+                "prepare_infill_time": 163,
+                "region_split_time": 28,
+                "skirt_brim_time": 4,
+                "slice_layers_time": 119,
+                "sliced_time": 3154,
+                "sliced_time_with_cache": 2535,
+                "support_detect_time": 0,
+                "support_interface_time": 0,
+                "support_normal_generate_time": 0,
+                "support_toolpath_time": 0,
+                "support_tree_generate_time": 0,
+                "toolpath_time": 17,
+                "wall_time": 147,
+                "wipe_tower_time": 19
+            },
+            "total_predication": 3794.046630859375,
+            "triangle_count": 52432,
+            "warning_message": ""
         }
-      ],
-      "id": 1,
-      "layer_filament_change": 0,
-      "main_predication": 2335.760498046875,
-      "obj_cached_cnt": 0,
-      "objects": [
-        {
-          "bbox": {
-            "depth": 60.000003814697266,
-            "height": 4.0,
-            "width": 60.0,
-            "x": 102.92127990722656,
-            "y": 130.4459991455078,
-            "z": 0.0
-          },
-          "id": 5,
-          "name": "coin_front",
-          "triangle_count": 25240
-        },
-        {
-          "bbox": {
-            "depth": 60.0,
-            "height": 4.0,
-            "width": 60.0,
-            "x": 168.0,
-            "y": 130.0,
-            "z": 0.0
-          },
-          "id": 9,
-          "name": "coin_back",
-          "triangle_count": 15254
-        }
-      ],
-      "times": {
-        "conflict_check_time": 11,
-        "detect_overhangs_time": 3,
-        "export_gcode_time": 2481,
-        "flush_plan_time": 0,
-        "generate_support_material_time": 16,
-        "infill_generate_time": 66,
-        "infill_time": 195,
-        "ironing_time": 0,
-        "make_perimeters_time": 211,
-        "multifilament_segment_2d_time": 0,
-        "other_slice_time": 3,
-        "prepare_infill_time": 129,
-        "region_split_time": 18,
-        "skirt_brim_time": 4,
-        "slice_layers_time": 65,
-        "sliced_time": 2963,
-        "sliced_time_with_cache": 2485,
-        "support_detect_time": 0,
-        "support_interface_time": 0,
-        "support_normal_generate_time": 0,
-        "support_toolpath_time": 0,
-        "support_tree_generate_time": 0,
-        "toolpath_time": 21,
-        "wall_time": 128,
-        "wipe_tower_time": 14
-      },
-      "total_predication": 3526.30224609375,
-      "triangle_count": 40494,
-      "warning_message": ""
-    }
-  ],
-  "sparse_infill_density": 15.0,
-  "times": {
-    "export_3mf_time": 0,
-    "export_slicedata_time": 0,
-    "export_time": 0,
-    "import_time": 121,
-    "load_slicedata_time": 0,
-    "prepare_time": 130
-  },
-  "upward_compatible_machine": [
-    "Bambu Lab H2S 0.4 nozzle",
-    "Bambu Lab H2D 0.4 nozzle",
-    "Bambu Lab H2D Pro 0.4 nozzle",
-    "Bambu Lab A2L 0.4 nozzle",
-    "Bambu Lab H3C 0.4 nozzle"
-  ],
-  "wall_loops": 2
+    ],
+    "sparse_infill_density": 15.0,
+    "times": {
+        "export_3mf_time": 0,
+        "export_slicedata_time": 0,
+        "export_time": 0,
+        "import_time": 113,
+        "load_slicedata_time": 0,
+        "prepare_time": 120
+    },
+    "upward_compatible_machine": [
+        "Bambu Lab H2S 0.4 nozzle",
+        "Bambu Lab H2D 0.4 nozzle",
+        "Bambu Lab H2D Pro 0.4 nozzle",
+        "Bambu Lab A2L 0.4 nozzle",
+        "Bambu Lab H3C 0.4 nozzle"
+    ],
+    "wall_loops": 2
 }

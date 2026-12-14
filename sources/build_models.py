@@ -36,12 +36,12 @@ def text(s,size,x,y):
     for p in paths:g=g.symmetric_difference(Polygon(p))
     b=g.bounds
     return translate(g,x-(b[0]+b[2])/2,y-(b[1]+b[3])/2)
-def arc(s,r,size):
+def arc(s,r,size,bottom=False):
     widths=[TextPath((0,0),c,size=size,prop=FONT).get_extents().width if c!=' ' else size*.38 for c in s]
     advance=[w+size*.15 for w in widths]; total=sum(advance); cur=-total/2; out=[]
     for c,w,a in zip(s,widths,advance):
         angle=(cur+a/2)/r
-        if c!=' ':out.append(translate(rotate(text(c,size,0,0),-math.degrees(angle),origin=(0,0)),r*math.sin(angle),r*math.cos(angle)))
+        if c!=' ':out.append(translate(rotate(text(c,size,0,0),math.degrees(angle) if bottom else -math.degrees(angle),origin=(0,0)),r*math.sin(angle),(-1 if bottom else 1)*r*math.cos(angle)))
         cur+=a
     return unary_union(out)
 
@@ -176,21 +176,44 @@ def write3mf(path,assemblies,four=False):
 
 clip=Point(0,0).buffer(COIN_RADIUS,quad_segs=128)
 ring=clip.difference(Point(0,0).buffer(28.6,quad_segs=128))
-coin_text_size=5.4
+coin_text_size=4.4
 coin_text_weight=.07
-front_number=text('#73559',coin_text_size,0,-23.15).buffer(coin_text_weight)
+front_number=arc('TEAM #73559',24.2,coin_text_size,bottom=True).buffer(coin_text_weight)
 front_title=arc('POTATO DUCKS',24.2,coin_text_size).buffer(coin_text_weight)
-back_title=arc('FIRST LEGO LEAGUE',23.4,coin_text_size).buffer(coin_text_weight)
-back_team=text('TEAM',coin_text_size,0,-16.8).buffer(coin_text_weight)
-assert min(g.distance(ring) for g in (front_title,back_title,back_team))>.3
-assert back_team.distance(front_number)>.5
+assert front_title.distance(ring)>.3
 assert front_number.distance(ring)>.3
 assert front_number.distance(unary_union([g for _,g in mascot()]))>.4
 front=regions([('gold',ring),('gold',front_title),*mascot(),('gold',front_number)],clip)
-# Reverse: a large three-toed webbed duck footprint, with no personal dedication.
-foot=poly([(-2,-9),(-5,-3),(-10,4),(-9,7),(-5,5),(-2,6),(0,11),(2,6),(5,5),(9,7),(10,4),(5,-3),(2,-9)]).buffer(.45)
-foot_details=unary_union([stroke([(0,-7),(-6.8,4.6)],.65),stroke([(0,-7),(0,7.8)],.65),stroke([(0,-7),(6.8,4.6)],.65)])
-back=regions([('gold',ring),('gold',back_title),('black',foot.buffer(.65)),('orange',foot),('black',foot_details),('yellow',back_team),('yellow',front_number)],clip)
+# State-event reverse, inspired by the shirt's leaf/circuit BIOGLOW graphic.
+state_title=arc('STATE CHAMPIONSHIP',24.0,coin_text_size).buffer(coin_text_weight)
+canopy_title=arc('2026-27 FIRST CANOPY',24.1,coin_text_size,bottom=True).buffer(coin_text_weight)
+bioglow=text('BIOGLOW',coin_text_size,0,-1.0).buffer(coin_text_weight)
+# Rounded frame: 1 mm inner clearance, 0.8 mm wall, shared raised yellow geometry.
+bioglow_frame_inner=box(*bioglow.bounds).buffer(1.0,join_style='round')
+bioglow_frame=bioglow_frame_inner.buffer(.8,join_style='round').difference(bioglow_frame_inner)
+assert abs(bioglow.distance(bioglow_frame)-1.0)<.01
+location=text('MASON, MI',coin_text_size,0,-15.2).buffer(coin_text_weight)
+season=text('TEAM #73559',coin_text_size,0,-8.7).buffer(coin_text_weight)
+leaf=poly([(-5,6),(-7,10),(-6,14),(-3,17),(4,19),(5,14),(4,10),(1,7)]).buffer(.35)
+leaf_veins=unary_union([stroke([(-5,7),(-2,11),(2.8,16.8)],.8),stroke([(-2,11),(-3,15)],.7),stroke([(-2,11),(1.7,11.8)],.7)])
+circuits=unary_union([stroke([(-4,5),(1,5),(5.5,8)],.8),stroke([(-2,3.8),(4,3.8),(9,7)],.8)])
+nodes=unary_union([ellipse(5.5,8,1.15,1.15),ellipse(9,7,1.15,1.15)])
+node_holes=unary_union([ellipse(5.5,8,.5,.5),ellipse(9,7,.5,.5)])
+for label in (state_title,canopy_title,bioglow,location,season):
+    assert label.distance(ring)>.3
+assert state_title.distance(leaf)>.4
+# Preserve separation between every reverse label and the emblem.
+back_labels=[state_title,canopy_title,bioglow,location,season,leaf.union(circuits).union(nodes)]
+for i,g in enumerate(back_labels):
+    for h in back_labels[i+1:]:
+        assert g.distance(h)>.8, 'Reverse features too close'
+assert bioglow_frame.distance(leaf.union(circuits).union(nodes))>.7
+for label in (state_title,canopy_title,location,season,ring):
+    assert bioglow_frame.distance(label)>.8
+back=regions([('gold',ring),('gold',state_title),('gold',canopy_title),
+    ('yellow',bioglow.union(bioglow_frame)),('yellow',location),('yellow',season),
+    ('orange',circuits.union(nodes)),('black',node_holes),
+    ('yellow',leaf),('black',leaf_veins)],clip)
 # Standalone flat-backed, thick mascot relief, 62 mm tall, plus display stand.
 raw=mascot();sil=unary_union([g for c,g in raw]).buffer(.65)
 minx,miny,maxx,maxy=sil.bounds
@@ -264,5 +287,5 @@ fig.suptitle('POTATO DUCKS  •  TEAM #73559',fontsize=19,color='#172840',weight
 # Editable vector design accompanies parametric source.
 fig,axs=plt.subplots(1,2,figsize=(10,5))
 for ax,reg,title in zip(axs,[front,back],['Front','Reverse']):draw(ax,reg,title)
-fig.savefig(ROOT/'sources'/'coin_artwork.svg');plt.close(fig)
+fig.savefig(ROOT/'sources'/'coin_artwork.svg');fig.savefig(ROOT/'docs'/'state_coin_preview.png',dpi=160,bbox_inches='tight');plt.close(fig)
 print(json.dumps({k:v for k,v in report.items() if k!='checks'},indent=2));print('Color STL files:',len(report['checks']))
