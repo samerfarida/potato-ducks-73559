@@ -2,7 +2,7 @@
 
 ![Design preview showing the mascot on the coin front, the duck footprint on the reverse, and the standalone duck with its engraved stand](docs/design_preview.png)
 
-A 60 mm magnetic coin and freestanding display mascot for FIRST LEGO League Team #73559. The state-event front has a flexing Potato Duck, **POTATO DUCKS** on the top rim, and **TEAM #73559** curved along the bottom. The reverse celebrates the **STATE CHAMPIONSHIP** in **MASON, MI**, with **TEAM #73559**, **BIOGLOW**, a rounded yellow BIOGLOW outline and simplified leaf-and-circuit emblem, and **2026–27 FIRST CANOPY**, inspired by the event shirt. It uses the same four-color palette as the original coin; it is an interpretation rather than a tracing of the shirt logo. [FIRST’s official season page](https://www.firstinspires.org/first-canopy) identifies CANOPY as the biodiversity-themed season and BIOGLOW as the LEGO League challenge. All coin lettering uses one bold font at a shared 4.4 mm nominal size and stroke weight. The stand retains its yellow-filled **#73559**.
+A 60 mm magnetic coin and freestanding display mascot for FIRST LEGO League Team #73559. The state-event front has a flexing Potato Duck, **POTATO DUCKS** on the top rim, and **TEAM #73559** curved along the bottom. The reverse celebrates the **STATE CHAMPIONSHIP** in **MASON, MI**, with **TEAM #73559**, **BIOGLOW**, a light green BIOGLOW panel with navy lettering and the official vector-derived leaf and circuit emblem, including its split interior and four yellow contacts on a green tile, and **2026–27 FIRST CANOPY**, inspired by the event shirt. The coin uses five colors, adding light leaf green to the original palette; the leaf/circuit geometry comes from the supplied official CMYK PDF. Its two original leaf-green shades share one green filament; fine background texture is omitted at this print size. [FIRST’s official season page](https://www.firstinspires.org/first-canopy) identifies CANOPY as the biodiversity-themed season and BIOGLOW as the LEGO League challenge. All coin lettering uses one bold font at a shared 4.4 mm nominal size and stroke weight. The stand retains its yellow-filled **#73559**.
 
 ## Download a versioned print pack
 
@@ -12,10 +12,10 @@ Open [GitHub Releases](../../releases) for a ZIP containing the coin and mascot 
 
 | To print | Open in Bambu Studio | What's included |
 | --- | --- | --- |
-| Coin or fridge magnets | [Coin project](print/coin/Potato_Ducks_H2C_4color_CONFIGURED.3mf) | Both faces, each with one center magnet pocket |
+| Coin or fridge magnets | [Coin project](print/coin/Potato_Ducks_H2C_5color_CONFIGURED.3mf) | Both faces, each with one center magnet pocket |
 | Standalone mascot | [Mascot and stand project](print/mascot/Potato_Duck_Mascot_H2C_4color.3mf) | Flat-backed duck and separate engraved stand |
 
-Open the coin and mascot files **as projects** to keep the Bambu Lab H2C settings and color assignments. They use four PLA colors: **navy, brown, yellow, and orange**. Match the project colors to your loaded AMS spools and check the sliced preview before printing.
+Open the coin and mascot files **as projects** to keep the Bambu Lab H2C settings and color assignments. The coin uses five PLA colors: **navy, brown, yellow, orange, and light green**. The mascot still uses the original four colors. Match the project colors to your loaded AMS spools and check the sliced preview before printing.
 
 ## Print the magnetic coin
 
@@ -44,7 +44,7 @@ For the color-separated STLs, import all parts for a given model together as one
 
 ## Validation and rebuilding
 
-The configured coin and mascot projects were sliced in Bambu Studio with a 0.4 mm nozzle and 0.20 mm layers. Both use a slower top-surface pass for a smoother finish. Coin lettering, duck, footprint and trim rise 0.40 mm above the navy field (two 0.20 mm layers). If navy still tints the lighter colors, check the navy-to-light flushing volumes in your AMS setup. The coin lettering was also checked against the sliced top-layer toolpaths. GitHub also checks that the configured projects match their STL sources and retain the four PLA assignments. This does not replace slicer or physical-print checks. The geometry checks and slice results are in [`validation/`](validation/). The centered magnet pocket targets **Ø15 × 2 mm** discs; dry-fit one set before printing a batch. The 15.3 mm pocket roof bridges across the opening; test one face for sagging before batching. Avoid adding permanent ribs inside the pocket, which would obstruct the magnet.
+The configured coin and mascot projects were sliced in Bambu Studio with a 0.4 mm nozzle and 0.20 mm layers. The coin uses Arachne variable-width walls for small colored details. Both use a slower top-surface pass for a smoother finish. Coin lettering, duck, footprint and trim rise 0.40 mm above the navy field (two 0.20 mm layers). If navy still tints the lighter colors, check the navy-to-light flushing volumes in your AMS setup. The coin lettering was also checked against the sliced top-layer toolpaths. GitHub also checks that the configured projects match their STL sources and retain the expected PLA assignments (five for the coin, four for the mascot). This does not replace slicer or physical-print checks. The geometry checks and slice results are in [`validation/`](validation/). The centered magnet pocket targets **Ø15 × 2 mm** discs; dry-fit one set before printing a batch. The 15.3 mm pocket roof bridges across the opening; test one face for sagging before batching. Avoid adding permanent ribs inside the pocket, which would obstruct the magnet.
 
 To regenerate the generic models and artwork from the repo root:
 

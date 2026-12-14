@@ -1,56 +1,62 @@
 {
     "error_string": "Success.",
     "layer_height": 0.20000000298023224,
-    "peak_rss_mb": 213.234375,
+    "peak_rss_mb": 294.71875,
     "plate_index": 0,
     "return_code": 0,
     "sliced_plates": [
         {
             "feature_type_times": {
-                "Bottom surface": 169.8985137939453,
-                "Bridge": 254.37440490722656,
-                "Custom": 311.7068176269531,
-                "Flush": 555.0,
-                "Gap infill": 114.14957427978516,
-                "Inner wall": 144.9891815185547,
-                "Internal solid infill": 473.1981201171875,
-                "Outer wall": 516.9586181640625,
-                "Prime tower": 318.5899658203125,
-                "Sparse infill": 157.77687072753906,
-                "Top surface": 134.1199188232422,
-                "Travel": 653.0498046875,
-                "Undefined": 643.2838745117188
+                "Bottom surface": 169.8988037109375,
+                "Bridge": 254.38328552246094,
+                "Custom": 311.7104797363281,
+                "Flush": 735.0,
+                "Gap infill": 10.84688663482666,
+                "Inner wall": 191.70254516601563,
+                "Internal solid infill": 471.8144226074219,
+                "Outer wall": 535.418701171875,
+                "Prime tower": 409.7598571777344,
+                "Sparse infill": 158.1061248779297,
+                "Top surface": 146.82969665527344,
+                "Travel": 667.0459594726563,
+                "Undefined": 657.280029296875
             },
             "filament_change_times": 0,
             "filaments": [
                 {
                     "filament_id": "GFL99",
                     "id": 1,
-                    "main_used_g": 12.834096908569336,
-                    "total_used_g": 14.027615547180176
+                    "main_used_g": 12.62104606628418,
+                    "total_used_g": 14.015045166015625
                 },
                 {
                     "filament_id": "GFL99",
                     "id": 2,
-                    "main_used_g": 0.3222751319408417,
-                    "total_used_g": 0.49303922057151794
+                    "main_used_g": 0.32382407784461975,
+                    "total_used_g": 0.4943948984146118
                 },
                 {
                     "filament_id": "GFL99",
                     "id": 3,
-                    "main_used_g": 2.0791022777557373,
-                    "total_used_g": 2.4206302165985107
+                    "main_used_g": 1.8159273862838745,
+                    "total_used_g": 2.157068967819214
                 },
                 {
                     "filament_id": "GFL99",
                     "id": 4,
-                    "main_used_g": 0.10153040289878845,
-                    "total_used_g": 0.4430586099624634
+                    "main_used_g": 0.0691668763756752,
+                    "total_used_g": 0.41030851006507874
+                },
+                {
+                    "filament_id": "GFL99",
+                    "id": 5,
+                    "main_used_g": 0.5403525829315186,
+                    "total_used_g": 0.8814942240715027
                 }
             ],
             "id": 1,
             "layer_filament_change": 0,
-            "main_predication": 2603.515625,
+            "main_predication": 2591.0390625,
             "obj_cached_cnt": 0,
             "objects": [
                 {
@@ -77,38 +83,38 @@
                     },
                     "id": 9,
                     "name": "coin_back",
-                    "triangle_count": 26190
+                    "triangle_count": 29732
                 }
             ],
             "times": {
-                "conflict_check_time": 10,
+                "conflict_check_time": 18,
                 "detect_overhangs_time": 5,
-                "export_gcode_time": 2531,
+                "export_gcode_time": 2592,
                 "flush_plan_time": 0,
-                "generate_support_material_time": 30,
-                "infill_generate_time": 74,
-                "infill_time": 237,
+                "generate_support_material_time": 25,
+                "infill_generate_time": 95,
+                "infill_time": 282,
                 "ironing_time": 0,
-                "make_perimeters_time": 295,
+                "make_perimeters_time": 562,
                 "multifilament_segment_2d_time": 0,
-                "other_slice_time": 4,
-                "prepare_infill_time": 163,
-                "region_split_time": 28,
+                "other_slice_time": 2,
+                "prepare_infill_time": 187,
+                "region_split_time": 27,
                 "skirt_brim_time": 4,
-                "slice_layers_time": 119,
-                "sliced_time": 3154,
-                "sliced_time_with_cache": 2535,
+                "slice_layers_time": 114,
+                "sliced_time": 3536,
+                "sliced_time_with_cache": 2596,
                 "support_detect_time": 0,
                 "support_interface_time": 0,
                 "support_normal_generate_time": 0,
                 "support_toolpath_time": 0,
                 "support_tree_generate_time": 0,
-                "toolpath_time": 17,
-                "wall_time": 147,
-                "wipe_tower_time": 19
+                "toolpath_time": 14,
+                "wall_time": 421,
+                "wipe_tower_time": 32
             },
-            "total_predication": 3794.046630859375,
-            "triangle_count": 52432,
+            "total_predication": 4052.743408203125,
+            "triangle_count": 55974,
             "warning_message": ""
         }
     ],
@@ -117,9 +123,9 @@
         "export_3mf_time": 0,
         "export_slicedata_time": 0,
         "export_time": 0,
-        "import_time": 113,
+        "import_time": 176,
         "load_slicedata_time": 0,
-        "prepare_time": 120
+        "prepare_time": 180
     },
     "upward_compatible_machine": [
         "Bambu Lab H2S 0.4 nozzle",

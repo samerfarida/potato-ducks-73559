@@ -21,7 +21,7 @@ import xml.etree.ElementTree as ET
 ROOT=Path(os.environ.get("POTATO_DUCKS_OUTPUT", Path(__file__).resolve().parent.parent))
 for folder in ("models/3mf","models/stl","print/coin","docs","validation","sources"):
     (ROOT/folder).mkdir(parents=True,exist_ok=True)
-COLORS={'navy':'#172840','gold':'#E9AE35','brown':'#A8652D','yellow':'#FFCE21','orange':'#F47721','black':'#161719'}
+COLORS={'navy':'#172840','gold':'#E9AE35','brown':'#A8652D','yellow':'#FFCE21','orange':'#F47721','black':'#161719','green':'#BFD985'}
 FONT=FontProperties(family='DejaVu Sans',weight='bold')
 COIN_RADIUS=30.0
 BASE=2.8
@@ -144,7 +144,7 @@ def write3mf(path,assemblies,four=False):
     model=ET.Element('{'+NS+'}model',{'unit':'millimeter','{http://www.w3.org/XML/1998/namespace}lang':'en-US'})
     sub(model,'metadata',name='Title').text='Potato Ducks FIRST LEGO Team 73559'
     res=sub(model,'resources'); mats=sub(res,'basematerials',id=1)
-    names=['navy','brown','yellow','orange'] if four else list(COLORS)
+    names=(['navy','brown','yellow','orange']+(['green'] if any('green' in meshes for _,meshes,_ in assemblies) else [])) if four else list(COLORS)
     for c in names:sub(mats,'base',name=c,displaycolor=COLORS[{'gold':'yellow','black':'navy'}.get(c,c) if four else c]+'FF')
     oid=2;build_ids=[]; config=ET.Element('config')
     for name,meshes,offset in assemblies:
@@ -194,26 +194,43 @@ bioglow_frame=bioglow_frame_inner.buffer(.8,join_style='round').difference(biogl
 assert abs(bioglow.distance(bioglow_frame)-1.0)<.01
 location=text('MASON, MI',coin_text_size,0,-15.2).buffer(coin_text_weight)
 season=text('TEAM #73559',coin_text_size,0,-8.7).buffer(coin_text_weight)
-leaf=poly([(-5,6),(-7,10),(-6,14),(-3,17),(4,19),(5,14),(4,10),(1,7)]).buffer(.35)
-leaf_veins=unary_union([stroke([(-5,7),(-2,11),(2.8,16.8)],.8),stroke([(-2,11),(-3,15)],.7),stroke([(-2,11),(1.7,11.8)],.7)])
-circuits=unary_union([stroke([(-4,5),(1,5),(5.5,8)],.8),stroke([(-2,3.8),(4,3.8),(9,7)],.8)])
-nodes=unary_union([ellipse(5.5,8,1.15,1.15),ellipse(9,7,1.15,1.15)])
-node_holes=unary_union([ellipse(5.5,8,.5,.5),ellipse(9,7,.5,.5)])
+# Official supplied BIOGLOW vector paths: split leaf and all four circuit contacts.
+# Only the two original leaf greens are merged into the existing light-green filament.
+source_vectors=json.loads((Path(__file__).resolve().parent/'bioglow_leaf_vectors.json').read_text())
+icon_layers=[]
+for entry in source_vectors['paths']:
+    # One green filament: the tile fills the outline's exact negative spaces.
+    # Avoid nearly coincident colored overlays from the print PDF.
+    if entry['role']=='green':
+        continue
+    geom=Polygon()
+    for coords in entry['rings']:
+        geom=geom.symmetric_difference(Polygon(coords).buffer(0))
+    geom=translate(scale(geom,xfact=15.1/98.44,yfact=-15.1/98.44,origin=(120.785,227.71)),xoff=-120.785,yoff=4.2-227.71)
+    # Contacts retain their vector positions; slightly enlarge their diameter for a 0.4 mm nozzle.
+    if entry['role']=='yellow':
+        center=geom.centroid
+        geom=geom.buffer(max(0,(1.05-min(geom.bounds[2]-geom.bounds[0],geom.bounds[3]-geom.bounds[1]))/2))
+    icon_layers.append(({'navy':'black'}.get(entry['role'],entry['role']),geom))
+icon_tile=box(-8.2,4.15,8.2,19.0).buffer(.7,join_style='round')
+# Keep the bottom edge above the BIOGLOW word panel.
+
+leaf=unary_union([g for c,g in icon_layers]);circuits=Polygon();nodes=Polygon()
+bioglow_panel=bioglow_frame_inner.buffer(.8,join_style='round')
 for label in (state_title,canopy_title,bioglow,location,season):
     assert label.distance(ring)>.3
 assert state_title.distance(leaf)>.4
 # Preserve separation between every reverse label and the emblem.
-back_labels=[state_title,canopy_title,bioglow,location,season,leaf.union(circuits).union(nodes)]
+back_labels=[state_title,canopy_title,bioglow,location,season,icon_tile]
 for i,g in enumerate(back_labels):
     for h in back_labels[i+1:]:
         assert g.distance(h)>.8, 'Reverse features too close'
-assert bioglow_frame.distance(leaf.union(circuits).union(nodes))>.7
+assert bioglow_frame.distance(icon_tile)>.7
 for label in (state_title,canopy_title,location,season,ring):
     assert bioglow_frame.distance(label)>.8
 back=regions([('gold',ring),('gold',state_title),('gold',canopy_title),
-    ('yellow',bioglow.union(bioglow_frame)),('yellow',location),('yellow',season),
-    ('orange',circuits.union(nodes)),('black',node_holes),
-    ('yellow',leaf),('black',leaf_veins)],clip)
+    ('green',bioglow_panel),('black',bioglow),('yellow',location),('yellow',season),
+    ('green',icon_tile),*icon_layers],clip)
 # Standalone flat-backed, thick mascot relief, 62 mm tall, plus display stand.
 raw=mascot();sil=unary_union([g for c,g in raw]).buffer(.65)
 minx,miny,maxx,maxy=sil.bounds
@@ -275,8 +292,8 @@ for name,meshes in models.items():
     # Monochrome fallback has all touching regions fused.
     (ROOT/'models'/'stl'/'monochrome').mkdir(exist_ok=True)
     union.export(ROOT/'models'/'stl'/'monochrome'/(name+'_fused.stl'))
-    write3mf(ROOT/'models'/'3mf'/(name+'_4color.3mf'),[(name,meshes,(65,65,0))],four=True)
-write3mf(ROOT/'models'/'3mf'/'coin_pair_4color_AMS.3mf',[('coin_front',models['coin_front'],(40,40,0)),('coin_back',models['coin_back'],(106,40,0))],four=True)
+    write3mf(ROOT/'models'/'3mf'/(name+('_5color.3mf' if 'green' in meshes else '_4color.3mf')),[(name,meshes,(65,65,0))],four=True)
+write3mf(ROOT/'models'/'3mf'/'coin_pair_5color_AMS.3mf',[('coin_front',models['coin_front'],(40,40,0)),('coin_back',models['coin_back'],(106,40,0))],four=True)
 write3mf(ROOT/'models'/'3mf'/'mascot_and_stand_4color.3mf',[('mascot_relief',models['mascot_relief'],(60,25,0)),('mascot_stand',models['mascot_stand'],(60,112,0))],four=True)
 report['fridge_magnet']={'nominal_magnet_mm':[15,2],'pocket_diameter_mm':15.3,'pocket_depth_mm':magnet_depth,'body_thickness_mm':BASE+FACE}
 (ROOT/'validation'/'geometry_validation.json').write_text(json.dumps(report,indent=2))

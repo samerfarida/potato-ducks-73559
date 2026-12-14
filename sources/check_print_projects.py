@@ -52,10 +52,11 @@ def check_project(path):
         if package.testzip() is not None:
             raise ValueError(f'Corrupt project: {path}')
         settings = json.loads(package.read('Metadata/project_settings.config'))
-        if settings.get('filament_colour') != ['#172840', '#A8652D', '#FFCE21', '#F47721']:
+        expected_colors = ['#172840', '#A8652D', '#FFCE21', '#F47721'] + (['#BFD985'] if path.parent.name == 'coin' else [])
+        if settings.get('filament_colour') != expected_colors:
             raise ValueError(f'{path.name}: unexpected project colors')
-        if settings.get('filament_type') != ['PLA'] * 4:
-            raise ValueError(f'{path.name}: expected four PLA filaments')
+        if settings.get('filament_type') != ['PLA'] * len(expected_colors):
+            raise ValueError(f'{path.name}: unexpected PLA filament count')
         root = ET.fromstring(package.read('3D/3dmodel.model'))
         config = ET.fromstring(package.read('Metadata/model_settings.config'))
         resources = root.find(NS + 'resources')
@@ -81,6 +82,14 @@ def check_project(path):
                 triangles = Counter(key([vertices[int(t.get(k))] for k in ('v1', 'v2', 'v3')]) for t in mesh.find(NS + 'triangles'))
                 if triangles != stl_triangles(files[0]):
                     raise ValueError(f'{path.name}: {name} geometry differs from STL')
+                assignment = part.find("metadata[@key='extruder']")
+                if assignment is None:
+                    assignment = obj.find("metadata[@key='extruder']")
+                color_index = int(assignment.get('value'))
+                color_name = name.split('_')[-1]
+                expected_index = 5 if color_name == 'green' else 2 if color_name == 'brown' else 4 if color_name == 'orange' else 3 if ('yellow' in name) else 1
+                if color_index != expected_index:
+                    raise ValueError(f'{name}: wrong filament assignment')
                 checked += 1
     if not checked:
         raise ValueError(f'No printable parts: {path}')
